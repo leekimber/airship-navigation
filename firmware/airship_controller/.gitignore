@@ -1,0 +1,24 @@
+# Arduino
+build/
+*.elf
+*.hex
+*.bin
+*.eep
+*.lst
+*.sym
+*.d
+*.o
+*.srec
+*.map
+*.lss
+*.sized
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf /home/lee/projects/airship/dual_gps_test/.git)",
+      "Bash(git add *)"
+    ]
+  }
+}
