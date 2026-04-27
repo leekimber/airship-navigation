@@ -112,6 +112,52 @@ Required Arduino libraries (install via Arduino Library Manager):
 
 **Note:** Teensy boards are Arduino-compatible (use Arduino IDE), but differ in form factor from "standard" boards like Uno/Mega.
 
+---
+
+### Arduino Mega 2560 Pin Remapping
+
+If porting to Mega 2560, update `includes.h` with these pin numbers:
+
+| Function | Teensy 3.2 Pin | Arduino Mega 2560 Pin | Notes |
+|----------|---------------|----------------------|-------|
+| **GPS Serial** | `Serial1` (RX0/TX1) | `Serial1` (RX19/TX18) | Mega has 4 hardware serials |
+| **Servo (rudder)** | 2 | 11 | Must use PWM-capable pin |
+| **Motor AIN1** | 8 | 22 | Digital only |
+| **Motor AIN2** | 7 | 23 | Digital only |
+| **Motor BIN1** | 10 | 24 | Digital only |
+| **Motor BIN2** | 11 | 25 | Digital only |
+| **Motor PWMA** | 6 | 6 | Must use PWM pin (~) |
+| **Motor PWMB** | 12 | 12 | Must use PWM pin (~) |
+| **Motor STBY** | 9 | 9 | Must use PWM pin (~) |
+| **Thermistor Supply** | 14 (A0) | A0 | Digital pin controlling power |
+| **Thermistor Read** | 15 (A1) | A1 | Analog input |
+| **IR Receiver** | 3 | 3 | External interrupt capable |
+| **I2C SDA** | 18 | 20 | Mega: SDA on pin 20 |
+| **I2C SCL** | 19 | 21 | Mega: SCL on pin 21 |
+
+**Mega 2560-specific changes:**
+```cpp
+// In includes.h for Mega 2560:
+#define HWSERIAL Serial1  // Uses pins 18 (TX) and 19 (RX) on Mega
+#define servoPin 11
+#define AIN1 22
+#define AIN2 23
+#define BIN1 24
+#define BIN2 25
+#define PWMA 6
+#define PWMB 12
+#define STBY 9
+#define THERM1SUPPLY A0
+#define THERM1READ A1
+// I2C uses pins 20 (SDA) and 21 (SCL) - no change needed in code
+```
+
+**RAM optimization for Mega:**
+The Mega's 8 KB RAM is tight. If you encounter crashes, reduce the error tracking buffer in `airship_controller.ino`:
+```cpp
+int error_max = 5;  // Reduce from 10 to 5 (saves ~40 bytes)
+```
+
 **Porting to other boards:**
 1. Check `includes.h` for pin definitions
 2. Verify hardware serial availability (`Serial1`, `Serial2`)
