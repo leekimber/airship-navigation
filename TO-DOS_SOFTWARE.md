@@ -47,36 +47,8 @@ if (millis() - last_gps_update > 10000) {  // No GPS for 10 seconds
 
 ---
 
-### 2. Complete IR Remote Manual Control
 
-**Hardware already present:** IR receiver + existing NEC protocol parsing.
-
-**Current state:** `get_IR.ino` has motor throttle (forward/reverse/stop) and altitude trim (+/- 10m).
-
-**What to build:**
-```cpp
-// Add to get_IR.ino
-case 0xFF10EF:  // "4" button
-    Serial.println("Rudder Left");
-    set_ruddera(-30);  // Turn left
-    break;
-case 0xFF38C7:  // "5" button  
-    Serial.println("Rudder Right");
-    set_ruddera(30);  // Turn right
-    break;
-case 0xFF5AA5:  // "6" button
-    Serial.println("Mode: Manual");
-    flight_mode = MANUAL;
-    break;
-```
-
-**Benefit:** Full manual control for testing and emergency override.
-
-**Effort:** Low — just mapping buttons to existing servo functions.
-
----
-
-### 3. Altitude Hold Using Barometer
+### 2. Altitude Hold Using Barometer
 
 **Hardware already present:** GY-91 has BMP280 barometer.
 
@@ -100,7 +72,7 @@ if (alt_error > 5) {
 
 ---
 
-### 4. EEPROM Storage for Settings
+### 3. EEPROM Storage for Settings
 
 **Hardware already present:** Teensy 3.2 has 2 KB EEPROM.
 
@@ -123,7 +95,7 @@ EEPROM.put(12, home_lat);  // Return-to-launch point
 
 ---
 
-### 5. Structured Logging for Debugging
+### 4. Structured Logging for Debugging
 
 **Hardware already present:** Serial output already exists.
 
@@ -144,7 +116,7 @@ log_error("FAILSAFE", "gps_timeout=%lu", millis() - last_gps_update);
 
 ---
 
-### 6. Waypoint Navigation (Single → Multi)
+### 5. Waypoint Navigation (Single → Multi)
 
 **Hardware already present:** Nothing new — uses existing GPS.
 
@@ -175,7 +147,7 @@ int current_waypoint = 0;
 
 ---
 
-### 7. Integrate Magnetometer for True Heading
+### 6. Integrate Magnetometer for True Heading
 
 **Hardware already present:** GY-91 has MPU9250 with 3-axis magnetometer.
 
@@ -200,12 +172,13 @@ int wind_drift = magnetic_heading - gps_course;  // Estimate drift
 | Rank | Feature | Effort | Impact |
 |------|---------|--------|--------|
 | 1 | **Failsafes** | Low | High (safety) |
-| 2 | **IR rudder control** | Low | High (testing) |
-| 3 | **Altitude hold** | Medium | High (stable flight) |
-| 4 | **EEPROM settings** | Low | Medium (easier tuning) |
-| 5 | **Structured logging** | Low | Medium (debugging) |
-| 6 | **Magnetometer heading** | Medium | High (wind compensation) |
-| 7 | **Waypoint navigation** | Medium | Medium (missions) |
+| 2 | **Altitude hold** | Medium | High (stable flight) |
+| 3 | **EEPROM settings** | Low | Medium (easier tuning) |
+| 4 | **Structured logging** | Low | Medium (debugging) |
+| 5 | **Magnetometer heading** | Medium | High (wind compensation) |
+| 6 | **Waypoint navigation** | Medium | Medium (missions) |
+
+**Note:** IR rudder control is listed in [TO-DOS_HARDWARE.md](TO-DOS_HARDWARE.md) as it involves user input hardware (even though no new parts are required).
 
 ---
 
@@ -226,9 +199,9 @@ For clarity, here's what **cannot** be done without buying more parts:
 
 ## Summary
 
-**Best next steps** (no hardware, high impact):
+**Best next steps** (software-only, high impact):
 1. Add failsafes (GPS loss handling)
-2. Complete IR remote (rudder buttons + mode switch)
-3. Altitude hold integration
+2. Altitude hold integration (barometer → control loop)
+3. EEPROM settings storage
 
-These can be done on the benchtop rig and will make flight testing safer and more productive.
+For IR rudder control (button mapping), see [TO-DOS_HARDWARE.md](TO-DOS_HARDWARE.md).
