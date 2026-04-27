@@ -106,9 +106,11 @@ Required Arduino libraries (install via Arduino Library Manager):
 
 | Board | Notes |
 |-------|-------|
+| **Arduino Mega 2560** | Only "standard" Arduino that meets specs — 8 KB RAM (tight), 4 hardware serials, requires pin remapping |
 | Teensy 3.5/3.6 | Pin-compatible, more RAM/flash — should work with pin adjustments |
 | Teensy 4.0/4.1 | Much faster, more RAM — check 5V tolerance for I/O |
-| Arduino Mega 2560 | 8 KB RAM (tight), 4 hardware serials — requires pin remapping |
+
+**Note:** Teensy boards are Arduino-compatible (use Arduino IDE), but differ in form factor from "standard" boards like Uno/Mega.
 
 **Porting to other boards:**
 1. Check `includes.h` for pin definitions
