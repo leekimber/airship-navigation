@@ -12,17 +12,20 @@ Complete an autonomous airship capable of:
 
 ## Repository Structure
 
-| Repository | Purpose | Hardware |
-|------------|---------|----------|
-| `airship_controller/` | Main flight controller | Single GPS + magnetometer |
-| `ir_remote_test/` | IR remote handset testing | IR receiver |
+This is a **single consolidated repository** containing:
+
+| Folder | Purpose | Hardware |
+|--------|---------|----------|
+| `firmware/airship_controller/` | Main flight controller | Single GPS + magnetometer |
+| `tests/ir_remote_test/` | IR remote handset testing | IR receiver |
+| `archive_2026-04-27.tar.gz` | Archived experimental code | Various |
 
 ## Quick Start
 
 ### Main Controller (Single GPS + Magnetometer)
 
 ```bash
-cd airship_controller
+cd firmware/airship_controller
 # Open airship_controller.ino in Arduino IDE
 # Upload to Teensy 3.2
 ```
@@ -35,22 +38,10 @@ cd airship_controller
 - Servo for rudder control
 - IR receiver (pin 3)
 
-### Dual GPS Orientation Test
-
-```bash
-cd dual_gps_test
-# Open airship_gps_orientation_test.ino in Arduino IDE
-```
-
-**Hardware Requirements:**
-- Teensy 3.2
-- Two GPS modules (Serial1 + Serial2)
-- Calculates physical heading from front/rear GPS positions
-
 ### IR Remote Test
 
 ```bash
-cd ir_remote_test
+cd tests/ir_remote_test
 # Open IR_Remote_Handset_setup_again.ino in Arduino IDE
 ```
 
