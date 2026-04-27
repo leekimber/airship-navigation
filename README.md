@@ -12,13 +12,10 @@ Complete an autonomous airship capable of:
 
 ## Repository Structure
 
-This is a **single consolidated repository** containing:
-
 | Folder | Purpose | Hardware |
 |--------|---------|----------|
 | `firmware/airship_controller/` | Main flight controller | Single GPS + magnetometer |
 | `tests/ir_remote_test/` | IR remote handset testing | IR receiver |
-| `archive_2026-04-27.tar.gz` | Archived experimental code | Various |
 
 ## Quick Start
 
@@ -61,10 +58,6 @@ Required Arduino libraries (install via Arduino Library Manager):
 | Adafruit BMP280 | `Adafruit BMP280` |
 
 **Note:** The `libraries/` folder is not included in this repository. Install libraries via the Arduino IDE Library Manager.
-
-### Dual-GPS Orientation Test (Archived)
-
-An experimental dual-GPS version exists in the archive (`archive_2026-04-27.tar.gz`) that calculates physical heading from two GPS modules (front/rear). This approach was explored as an alternative to magnetometer-based heading, but the single-GPS + I-term wind compensation proved sufficient for most conditions.
 
 ## Board Compatibility
 
@@ -171,10 +164,6 @@ See [HARDWARE_LIMITS.md](HARDWARE_LIMITS.md) for detailed resource usage.
 | Altitude hold | Partial (barometer read, not integrated into control) |
 | Autonomous takeoff | Not implemented |
 | Autonomous landing | Not implemented |
-
-## Archive
-
-Old test code and previous controller versions are archived in `archive_2026-04-27.tar.gz`.
 
 ## License
 
