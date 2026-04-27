@@ -62,12 +62,17 @@ cd ir_remote_test
 
 ## Libraries
 
-Required Arduino libraries are in `libraries/`:
-- TinyGPSPlus
-- SparkFun TB6612
-- IRremote
-- MPU9250_WE or MPU9250_asukiaaa
-- Adafruit_BMP280
+Required Arduino libraries (install via Arduino Library Manager):
+
+| Library | Search Term in Library Manager |
+|---------|-------------------------------|
+| TinyGPSPlus | `TinyGPSPlus` |
+| SparkFun TB6612 | `SparkFun TB6612FNG` |
+| IRremote | `IRremote` |
+| MPU9250_WE | `MPU9250_WE` (or `MPU9250_asukiaaa`) |
+| Adafruit BMP280 | `Adafruit BMP280` |
+
+**Note:** The `libraries/` folder is not included in this repository. Install libraries via the Arduino IDE Library Manager.
 
 ## Current Status
 
