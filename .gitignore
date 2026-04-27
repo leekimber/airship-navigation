@@ -1,6 +1,3 @@
-# Archive
-archive_*.tar.gz
-
 # Third-party libraries (install via Arduino Library Manager)
 libraries/
 
