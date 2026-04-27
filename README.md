@@ -76,20 +76,39 @@ Required Arduino libraries (install via Arduino Library Manager):
 
 ## Board Compatibility
 
+### Minimum Requirements
+
+| Resource | Required | Why |
+|----------|----------|-----|
+| **Hardware Serial** | 2+ ports | Serial1 for GPS, Serial (USB) for debug |
+| **RAM** | 32 KB minimum | Code uses ~10-15 KB (GPS buffers, navigation structures) |
+| **Flash** | 128 KB minimum | Code + libraries use ~50-80 KB |
+| **CPU Speed** | 48 MHz+ | GPS parsing + navigation calculations need headroom |
+| **I2C** | Yes | GY-91 IMU (MPU9250 + BMP280) |
+| **5V Tolerant I/O** | Recommended | Servos and some sensors use 5V logic |
+
+### Tested Boards
+
 | Board | Status | Notes |
 |-------|--------|-------|
 | **Teensy 3.2** | ✅ Tested | Primary development board — all features working |
-| Teensy 3.5/3.6 | ⚠️ Untested | Pin-compatible, should work with minor pin adjustments |
-| Teensy 4.0/4.1 | ⚠️ Untested | 5V tolerance differs — check sensor voltage requirements |
-| Arduino Uno | ❌ Not compatible | Only 1 hardware serial (needs 2 for GPS + debug), insufficient RAM |
-| Arduino Mega | ⚠️ Untested | Multiple hardware serials available, but pin mapping differs |
-| ESP32 | ❌ Not compatible | Different I2C library, GPS library compatibility issues |
 
-**Why Teensy 3.2?**
-- 3 hardware serial ports (Serial1, Serial2, Serial3) — needed for GPS + future expansion
-- 64 KB RAM — sufficient for navigation structures + GPS buffers
-- 5V tolerant I/O — works directly with 5V sensors and servos
-- Compact size and low power draw
+### Boards That Will NOT Work
+
+| Board | Why Not |
+|-------|---------|
+| Arduino Uno / Nano | Only 2 KB RAM, 1 hardware serial |
+| Arduino Leonardo | Only 2.5 KB RAM |
+| ESP32 / ESP8266 | 3.3V logic, GPS library incompatibility, different I2C handling |
+| Arduino Due | 3.3V logic (servos/sensors expect 5V) |
+
+### Untested But Possibly Compatible
+
+| Board | Notes |
+|-------|-------|
+| Teensy 3.5/3.6 | Pin-compatible, more RAM/flash — should work with pin adjustments |
+| Teensy 4.0/4.1 | Much faster, more RAM — check 5V tolerance for I/O |
+| Arduino Mega 2560 | 8 KB RAM (tight), 4 hardware serials — requires pin remapping |
 
 **Porting to other boards:**
 1. Check `includes.h` for pin definitions
