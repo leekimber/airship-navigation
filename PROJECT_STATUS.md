@@ -13,6 +13,13 @@
 - [x] Speed calculation from GPS positions
 - [ ] Wind drift compensation (reactive correction only, not predictive)
 
+### Manual Control (Partial)
+- [x] IR remote command parsing (NEC protocol)
+- [x] Motor throttle via IR (forward/reverse/stop)
+- [x] Altitude trim via IR (+/- 10m)
+- [ ] Rudder control via IR (left/right steering)
+- [ ] Flight mode switch (autonomous ↔ manual)
+
 ### Hardware Control
 - [x] Motor control via TB6612 driver
 - [x] Rudder servo control
@@ -34,7 +41,7 @@
 
 ### Medium Priority
 1. **Dual-GPS orientation** - Code exists in `dual_gps_test/` but not integrated; would enable heading-based navigation (not just course)
-2. **IR remote commands** - Currently only reads codes; no command mapping to flight modes
+2. **Manual flight mode** - IR remote has motor control (forward/reverse/stop) and altitude trim, but no rudder steering or mode switching
 3. **Error recovery** - Limited handling for GPS signal loss
 
 ### Low Priority
@@ -117,3 +124,40 @@ Currently stores the last 10 heading errors but is not used for:
 - Derivative damping (D-controller)
 
 This is a starting point for adding wind compensation without new hardware.
+
+## Manual Control Options
+
+### Current IR Remote Implementation
+
+The `get_IR.ino` file parses NEC IR commands and controls:
+
+| Button | Action |
+|--------|--------|
+| Forward | Motor full speed ahead |
+| Back | Motor full reverse |
+| On/Off | Motor stop |
+| Plus | Increase target altitude +10m |
+| Minus | Decrease target altitude -10m |
+| 0-9 | Unused (available for custom commands) |
+| Other | Unused |
+
+**What's missing:**
+- Rudder left/right control (need to map buttons to servo angles)
+- Mode switch (manual vs autonomous)
+- Proportional control (currently bang-bang: full/stop/reverse only)
+
+### Alternative Manual Control Options
+
+| Method | Pros | Cons |
+|--------|------|------|
+| IR remote (existing) | Simple, lightweight | Line-of-sight, limited range, no feedback |
+| RC transmitter (2.4GHz) | Long range, proportional control | Requires receiver, more complex integration |
+| Bluetooth/BLE | Smartphone control, rich UI | Short range, pairing complexity |
+| WiFi (ESP8266/ESP32) | Web interface, telemetry | Power hungry, latency |
+| XBee/LoRa | Long range, low power | Requires ground station, more hardware |
+
+### Recommended Path
+
+1. **Short term:** Extend IR remote with rudder buttons (left/right) and mode switch
+2. **Medium term:** Add RC receiver (PPM/SBUS) for proportional control
+3. **Long term:** Telemetry link (XBee/LoRa) for ground station monitoring
