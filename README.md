@@ -26,12 +26,12 @@ This is a **monorepo-style folder** containing three separate git repositories:
 
 ```bash
 cd airship_controller
-# Open airship_controller_three.ino in Arduino IDE
+# Open airship_controller.ino in Arduino IDE
 # Upload to Teensy 3.2
 ```
 
 **Hardware Requirements:**
-- Teensy 3.2
+- **Microcontroller:** Teensy 3.2 (tested) — see [Board Compatibility](#board-compatibility)
 - GPS module (9600 baud on Serial1)
 - GY-91 IMU (MPU9250 + BMP280 via I2C)
 - TB6612 motor driver
@@ -73,6 +73,31 @@ Required Arduino libraries (install via Arduino Library Manager):
 | Adafruit BMP280 | `Adafruit BMP280` |
 
 **Note:** The `libraries/` folder is not included in this repository. Install libraries via the Arduino IDE Library Manager.
+
+## Board Compatibility
+
+| Board | Status | Notes |
+|-------|--------|-------|
+| **Teensy 3.2** | ✅ Tested | Primary development board — all features working |
+| Teensy 3.5/3.6 | ⚠️ Untested | Pin-compatible, should work with minor pin adjustments |
+| Teensy 4.0/4.1 | ⚠️ Untested | 5V tolerance differs — check sensor voltage requirements |
+| Arduino Uno | ❌ Not compatible | Only 1 hardware serial (needs 2 for GPS + debug), insufficient RAM |
+| Arduino Mega | ⚠️ Untested | Multiple hardware serials available, but pin mapping differs |
+| ESP32 | ❌ Not compatible | Different I2C library, GPS library compatibility issues |
+
+**Why Teensy 3.2?**
+- 3 hardware serial ports (Serial1, Serial2, Serial3) — needed for GPS + future expansion
+- 64 KB RAM — sufficient for navigation structures + GPS buffers
+- 5V tolerant I/O — works directly with 5V sensors and servos
+- Compact size and low power draw
+
+**Porting to other boards:**
+1. Check `includes.h` for pin definitions
+2. Verify hardware serial availability (`Serial1`, `Serial2`)
+3. Ensure sufficient RAM (code uses ~10-15 KB)
+4. Check I2C library compatibility for GY-91
+
+See [HARDWARE_LIMITS.md](HARDWARE_LIMITS.md) for detailed resource usage.
 
 ## Current Status
 
